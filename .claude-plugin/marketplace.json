@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "cite-proof",
+  "owner": { "name": "miclaldogan", "url": "https://github.com/miclaldogan" },
+  "description": "Citation checking with located evidence.",
+  "plugins": [{ "name": "cite-proof", "source": "./", "description": "Check that cited sources really say what you wrote, with page and quote, and revise in your own voice.", "license": "MIT" }]
+}

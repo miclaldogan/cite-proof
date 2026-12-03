@@ -1,0 +1,11 @@
+{
+  "name": "cite-proof",
+  "description": "Check that cited sources really say what you wrote, with page and quote, and revise in your own voice.",
+  "version": "0.1.0",
+  "author": { "name": "miclaldogan", "url": "https://github.com/miclaldogan" },
+  "homepage": "https://github.com/miclaldogan/cite-proof",
+  "repository": "https://github.com/miclaldogan/cite-proof",
+  "license": "MIT",
+  "keywords": ["citations", "academic-writing", "references", "plagiarism", "fact-checking", "turkish"],
+  "skills": ["./"]
+}

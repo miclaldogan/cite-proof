@@ -1,0 +1,11 @@
+__pycache__/
+*.pdf
+*.docx
+voice.json
+voice.md
+!references/voice.md
+audit.json
+overlap.json
+refs.json
+sources/
+MANUAL.md
