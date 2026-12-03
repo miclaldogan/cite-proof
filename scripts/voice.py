@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pymupdf>=1.24"]
 # ///
-"""Author voice: profile | compare | guard. Local only, nothing is uploaded."""
+"""Author voice: profile | compare | guard | retain. Local only, nothing is uploaded."""
 import argparse, collections, json, re, statistics as st, sys, zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -100,8 +100,23 @@ def cmd_guard(a):
     sys.exit(1 if bad else 0)
 
 
+def cmd_retain(a):
+    """How much of the edited text is the author's own. Word stems (first 5 letters); rough by design."""
+    import difflib
+    stem = lambda t: [w[:5] for w in re.findall(r"\w+", low(t))]
+    src, y = read(a.draft), read(a.edited); A, B = stem(src), stem(y); V = set(A)
+    if not A or not B: sys.exit("empty text")
+    print(f"author wrote {len(src)} characters" + (" (under 1500: short for a section)" if len(src) < 1500 else ""))
+    print(f"shared word stems {100 * sum(w in V for w in B) / len(B):.0f}%   same order {100 * sum(b.size for b in difflib.SequenceMatcher(None, B, A, autojunk=False).get_matching_blocks()) / len(B):.0f}%")
+    for s in sents(y):
+        k = stem(s); p = sum(w in V for w in k) / len(k)
+        if p < a.floor: print(f"ASK {p * 100:.0f}% : {s[:140]}")
+    print("ASK = mostly not the author's words: confirm with the author or cut. Not an authorship or AI-detection score.")
+
+
 ap = argparse.ArgumentParser(description=__doc__); s = ap.add_subparsers(required=True)
 p = s.add_parser("profile"); p.add_argument("samples", nargs="+"); p.add_argument("--out", default="voice.json"); p.set_defaults(f=cmd_profile)
 p = s.add_parser("compare"); p.add_argument("profile"); p.add_argument("draft"); p.set_defaults(f=cmd_compare)
 p = s.add_parser("guard"); p.add_argument("before"); p.add_argument("after"); p.set_defaults(f=cmd_guard)
+p = s.add_parser("retain"); p.add_argument("draft"); p.add_argument("edited"); p.add_argument("--floor", type=float, default=.5); p.set_defaults(f=cmd_retain)
 a = ap.parse_args(); a.f(a)

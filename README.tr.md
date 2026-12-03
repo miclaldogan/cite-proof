@@ -18,6 +18,8 @@ Bu benim kendi yazım: odev.docx. C07'yi benim tarzımda düzenle.
 - Alıntı o sayfada bulunamazsa kararı reddetme
 - Tırnaksız kopya ve yakın ifade uyarısı
 - Cümleye tıklayınca kaynaktaki işaretli yere giden PDF
-- Kendi yazından öğrenilen tarzla düzenleme; sayı, atıf ve alıntı koruması
+- **Sen yaz, o düzenlesin:** 1500+ karakterlik kaba metnini verirsin, cümlelerin korunarak düzenlenir; `retain` artık sana ait olmayan cümleleri gösterir
+- Sayı, atıf ve alıntı koruması
+- İstersen Claude Code mesajlarından yerel ve özel yazı örneği (`harvest.py`); süzgeç kusursuz değildir, sonucu oku
 
 **Sınırlar:** Yalnızca verilen kaynaklarla karşılaştırır, Turnitin değildir. Çeviri intihali script ile bulunmaz, okuma ister. AI dedektörü ya da benzerlik puanı vaat etmez, kopya metni gizlemez. Kararların doğruluğu henüz ölçülmedi. Rapor kaynak sayfaları içerir, yayımlama.

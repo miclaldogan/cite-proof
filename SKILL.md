@@ -47,4 +47,4 @@ Fixes, in this order: quote it and cite the page; or close the source, restate t
 Optional, if the user asks for a second opinion: have a fresh agent judge the units without seeing the verdicts, and report disagreements.
 
 ## 5. Revise in the author's own voice
-When the user wants changes written for them, or asks for "my style", read `references/voice.md` first. Without a writing sample, ask for one; if they decline, propose plain minimal edits.
+When the user wants changes written for them, or asks for "my style", read `references/voice.md` first. If their only clean writing is informal, or they want their Claude messages used as the sample, also read `references/register.md`. Without a writing sample, ask for one; if they decline, propose plain minimal edits. For a new section the author writes the rough text (1500+ characters) and you edit it; do not generate it.

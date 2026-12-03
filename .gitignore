@@ -9,3 +9,5 @@ overlap.json
 refs.json
 sources/
 MANUAL.md
+corpus_*.txt
+voice_chat.json

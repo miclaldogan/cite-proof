@@ -10,3 +10,4 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: sh tests/test.sh
       - run: sh tests/voice.sh
+      - run: sh tests/harvest.sh

@@ -21,4 +21,9 @@ $R compare v.json s.docx | grep -q "differs" && exit 1 || echo "ok same text doe
 $R guard a.txt style.txt >/dev/null && echo "ok restyle keeps facts"
 for f in num cite quote; do if $R guard a.txt $f.txt >/dev/null; then echo "MISSED $f"; exit 1; else echo "ok guard catches $f"; fi; done
 $R guard a.txt hedge.txt | grep -q "REVIEW hedge" && echo "ok guard flags lost hedge"
+printf 'We opened every source and compared each sentence with the passage it cites because a real paper can still be cited for the wrong thing.' > d.txt
+printf 'Every source was opened and each sentence was compared with the passage it cites, because a real paper can still be cited for the wrong thing. Furthermore, robust methodologies constitute fundamental pillars underpinning scholarly integrity worldwide.' > e.txt
+$R retain d.txt e.txt > r.txt
+grep -q "ASK.*robust methodologies" r.txt && echo "ok retain flags added sentence"
+if grep -q "ASK.*Every source" r.txt; then echo "MISSED own sentence flagged"; exit 1; fi
 echo PASS

@@ -26,6 +26,7 @@ Needs [uv](https://docs.astral.sh/uv/). No API key beyond your Claude plan.
 Check the citations in proposal.pdf
 Is anything here too close to its source?
 Here is an essay I wrote myself: essay.docx. Rewrite C07 in my style.
+Here is my rough text for the method section: draft.txt. Edit it, do not rewrite it.
 ```
 
 ## What it does
@@ -38,7 +39,8 @@ Here is an essay I wrote myself: essay.docx. Rewrite C07 in my style.
 | Evidence | script | a verdict is **rejected** if its quote is not on that page |
 | Wording | script + Claude | unquoted copied runs, close paraphrase |
 | Report | script | PDF: click a sentence, land on the highlighted source passage |
-| Your voice | you + Claude | edits based on your own writing; numbers, citations and quotes are guarded |
+| Your voice | you write, Claude edits | you give 1500+ rough characters; the edit keeps your sentences, and `retain` lists any that are no longer yours |
+| Guard | script | numbers, citations, quotes and links may not change |
 
 The manuscript and sources can be in different languages. Claude makes that comparison; the script only locates the quotes.
 
@@ -51,13 +53,17 @@ The manuscript and sources can be in different languages. Claude makes that comp
 - Reports embed source pages: keep them private.
 - Accuracy of the verdicts has not been benchmarked yet.
 
+## Your corpus, kept private
+
+`scripts/harvest.py` (optional, only if you ask) builds a writing sample from the messages you typed into Claude Code. It runs locally, skips messages that mention passwords or tokens, and strips keys, paths, links and e-mails. The filter is not perfect: text you pasted by hand, or other people's names, can remain, so read the result. Keep it out of any repository.
+
 ## Not a detector bypass
 
 The voice step helps text sound like its author because the author supplied the reasoning. It does not promise AI-detector or similarity scores and will not disguise copied text.
 
 ## Tests
 
-`sh tests/test.sh && sh tests/voice.sh` plant faults (fake quote, wrong page, missing evidence, copied sentence, altered number, dropped citation) and fail if any gets through.
+`sh tests/test.sh && sh tests/voice.sh && sh tests/harvest.sh` plant faults (fake quote, wrong page, missing evidence, copied sentence, altered number, dropped citation) and fail if any gets through.
 
 ## Related
 
